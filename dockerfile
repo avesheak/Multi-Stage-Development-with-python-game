@@ -1,5 +1,13 @@
-FROM python:3.11.14-alpine3.23 AS new
+FROM python:3.11-alpine
+
 WORKDIR /app
-COPY game.py .
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
 COPY Art.py .
-CMD ["python", "game.py"]
+
+EXPOSE 8000
+
+CMD ["python", "app.py"]

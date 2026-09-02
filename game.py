@@ -36,3 +36,4 @@ while end_of_game is True:
     else:
         end_of_game= False
         print(Art.end)
+    #return 0
